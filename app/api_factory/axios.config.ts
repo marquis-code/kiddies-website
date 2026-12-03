@@ -1,6 +1,22 @@
 import axios, { type AxiosResponse } from 'axios';
 
-export const rawBaseUrl = import.meta.env.VITE_BASE_URL || (import.meta.env.NUXT_PUBLIC_API_BASE as string) || 'https://kidies-backend-7ald.onrender.com';
+const configuredBaseUrl =
+  (import.meta.env.VITE_BASE_URL as string) ||
+  (import.meta.env.NUXT_PUBLIC_API_BASE as string) ||
+  '';
+
+const fallbackBaseUrl =
+  (import.meta.env.VITE_API_FALLBACK_URL as string) ||
+  'https://kidies-backend-7ald.onrender.com';
+
+// Until the api.jasmarkids.com DNS/custom-domain mapping is repaired, do not
+// send storefront traffic to a host that currently resolves to the wrong
+// Railway service and returns 404 for /settings/general.
+export const rawBaseUrl = (
+  !configuredBaseUrl || /api\.jasmarkids\.com/i.test(configuredBaseUrl)
+    ? fallbackBaseUrl
+    : configuredBaseUrl
+).replace(/\/+$/, '');
 const $GATEWAY_ENDPOINT = rawBaseUrl;
 const $IMAGE_UPLOAD_ENDPOINT = `${rawBaseUrl}/upload`;
 
