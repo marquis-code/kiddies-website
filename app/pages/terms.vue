@@ -12,7 +12,7 @@
         </section>
         <section>
           <h2 class="font-display text-xl font-semibold text-ink mb-3">2. Orders and payment</h2>
-          <p class="text-sm leading-relaxed">All orders are subject to acceptance and stock availability. Payment is taken at checkout via Paystack. Cash-on-delivery orders are payable when your parcel arrives.</p>
+          <p class="text-sm leading-relaxed">All orders are subject to acceptance and stock availability. Payment is taken at checkout via Kredi. Cash-on-delivery orders are payable when your parcel arrives.</p>
         </section>
         <section>
           <h2 class="font-display text-xl font-semibold text-ink mb-3">3. Shipping and exchanges</h2>

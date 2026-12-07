@@ -115,6 +115,7 @@ const statusClass = (status) => {
 
 const paymentLabel = (method) => {
   const labels = {
+    kredi: 'Kredi',
     paystack: 'Paystack',
     stripe: 'Stripe',
     cash_on_delivery: 'Cash on delivery',

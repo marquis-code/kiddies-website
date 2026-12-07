@@ -61,9 +61,9 @@
               <div class="pt-6 mt-6 border-t-2 border-cream-100">
                 <h3 class="mb-4 font-display text-lg font-semibold text-ink">Payment method</h3>
                 <div class="space-y-3">
-                  <label class="flex cursor-pointer items-center rounded-2xl border border-cream-200 bg-white p-4 transition-all duration-200 hover:border-brand-300" :class="paymentMethod === 'paystack' ? 'border-brand-900 bg-brand-50' : 'border-cream-200 hover:border-brand-300'">
-                    <input v-model="paymentMethod" value="paystack" type="radio" class="w-5 h-5 text-ink border-brand-300 focus:ring-brand-300 focus:ring-2" />
-                    <span class="ml-3 font-bold text-ink text-sm">Pay with card or bank transfer (Paystack)</span>
+                  <label class="flex cursor-pointer items-center rounded-2xl border border-cream-200 bg-white p-4 transition-all duration-200 hover:border-brand-300" :class="paymentMethod === 'kredi' ? 'border-brand-900 bg-brand-50' : 'border-cream-200 hover:border-brand-300'">
+                    <input v-model="paymentMethod" value="kredi" type="radio" class="w-5 h-5 text-ink border-brand-300 focus:ring-brand-300 focus:ring-2" />
+                    <span class="ml-3 font-bold text-ink text-sm">Pay securely with Kredi</span>
                   </label>
                   <label class="flex cursor-pointer items-center rounded-2xl border border-cream-200 bg-white p-4 transition-all duration-200 hover:border-brand-300" :class="paymentMethod === 'cash_on_delivery' ? 'border-emerald-400 bg-emerald-50' : 'border-cream-200 hover:border-emerald-300'">
                     <input v-model="paymentMethod" value="cash_on_delivery" type="radio" class="w-5 h-5 text-emerald-500 border-brand-300 focus:ring-brand-300 focus:ring-2" />
@@ -245,7 +245,7 @@ watch(() => customer.value.country, (newCountry) => {
   customer.value.state = '';
   customer.value.city = '';
   if (newCountry && (newCountry.toLowerCase().includes('nigeria') || newCountry.toUpperCase() === 'NG')) {
-    paymentMethod.value = 'paystack';
+    paymentMethod.value = 'kredi';
   }
 });
 
@@ -264,7 +264,7 @@ const applyCoupon = async () => {
   couponCode.value = '';
 };
 
-const paymentMethod = ref('paystack');
+const paymentMethod = ref('kredi');
 const taxRate = computed(() => Number(storeSettings.value.taxRate) || 0);
 
 const subtotalConverted = computed(() => Math.round((cart.subtotal || 0) * rateMultiplier.value * 100) / 100);
@@ -344,7 +344,7 @@ const handleCheckout = async () => {
 
   if (result?.success) {
     if (result.redirect) {
-      const url = result.paystack?.authorization_url || result.stripe?.url;
+      const url = result.kredi?.authorization_url || result.kredi?.url;
       if (url) {
         window.location.href = url;
         return;

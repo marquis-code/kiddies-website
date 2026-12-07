@@ -67,7 +67,7 @@
       <div class="max-w-[1400px] mx-auto px-4 md:px-8 mt-10 md:mt-14 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-wider text-cream-100/60">
         <span>Secure checkout</span>
         <span class="hidden sm:inline">•</span>
-        <span>Paystack</span>
+        <span>Kredi</span>
         <span class="hidden sm:inline">•</span>
         <span>7-day exchanges</span>
         <span class="hidden sm:inline">•</span>

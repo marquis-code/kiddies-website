@@ -43,8 +43,8 @@ export const useOrders = () => {
                 sessionStorage.setItem('last_order_email', customerData.email || '');
             }
 
-            if (paymentMethod === 'paystack' && data?.paystack?.authorization_url) {
-                return { success: true, paystack: data.paystack, order, redirect: true };
+            if (paymentMethod === 'kredi' && (data?.kredi?.authorization_url || data?.kredi?.url)) {
+                return { success: true, kredi: data.kredi, order, redirect: true };
             }
             if (paymentMethod === 'stripe' && data?.stripe?.url) {
                 return { success: true, stripe: data.stripe, order, redirect: true };
