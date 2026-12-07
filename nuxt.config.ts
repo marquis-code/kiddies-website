@@ -16,7 +16,7 @@ export default defineNuxtConfig({
       firebaseProjectId: process.env.NUXT_PUBLIC_FIREBASE_PROJECT_ID,
       firebaseMessagingSenderId: process.env.NUXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
       firebaseAppId: process.env.NUXT_PUBLIC_FIREBASE_APP_ID,
-      apiBase: process.env.VITE_BASE_URL || 'https://kidies-backend-7ald.onrender.com',
+      apiBase: process.env.VITE_BASE_URL || 'https://api.jasmarkids.com',
     }
   },
   app: {

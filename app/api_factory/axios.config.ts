@@ -7,15 +7,10 @@ const configuredBaseUrl =
 
 const fallbackBaseUrl =
   (import.meta.env.VITE_API_FALLBACK_URL as string) ||
-  'https://kidies-backend-7ald.onrender.com';
+  'https://api.jasmarkids.com';
 
-// Until the api.jasmarkids.com DNS/custom-domain mapping is repaired, do not
-// send storefront traffic to a host that currently resolves to the wrong
-// Railway service and returns 404 for /settings/general.
 export const rawBaseUrl = (
-  !configuredBaseUrl || /api\.jasmarkids\.com/i.test(configuredBaseUrl)
-    ? fallbackBaseUrl
-    : configuredBaseUrl
+  configuredBaseUrl || fallbackBaseUrl
 ).replace(/\/+$/, '');
 const $GATEWAY_ENDPOINT = rawBaseUrl;
 const $IMAGE_UPLOAD_ENDPOINT = `${rawBaseUrl}/upload`;
