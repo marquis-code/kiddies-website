@@ -65,10 +65,9 @@
                     <input v-model="paymentMethod" value="kredi" type="radio" class="w-5 h-5 text-ink border-brand-300 focus:ring-brand-300 focus:ring-2" />
                     <span class="ml-3 font-bold text-ink text-sm">Pay securely with Kredi</span>
                   </label>
-                  <label class="flex cursor-pointer items-center rounded-2xl border border-cream-200 bg-white p-4 transition-all duration-200 hover:border-brand-300" :class="paymentMethod === 'cash_on_delivery' ? 'border-emerald-400 bg-emerald-50' : 'border-cream-200 hover:border-emerald-300'">
-                    <input v-model="paymentMethod" value="cash_on_delivery" type="radio" class="w-5 h-5 text-emerald-500 border-brand-300 focus:ring-brand-300 focus:ring-2" />
-                    <span class="ml-3 font-bold text-ink text-sm">Cash on delivery</span>
-                  </label>
+                  <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                    <strong>Important:</strong> Kredi's temporary transfer account is valid for <strong>30 minutes</strong>. The hosted page may say the link is valid for 48 hours, but the account number used for your transfer expires after 30 minutes. Please complete your bank transfer promptly. If it expires, return here and place the order again to generate a new account.
+                  </div>
                 </div>
               </div>
 
@@ -95,7 +94,7 @@
                   <p v-if="item.options?.size" class="text-brand-400 text-[10px]">Size: {{ item.options.size }}</p>
                 </div>
                 <div class="font-black text-ink text-right text-xs">
-                  {{ currencySymbol }}{{ getItemTotal(item).toFixed(2) }}
+                  {{ currencySymbol }}{{ formatAmount(getItemTotal(item)) }}
                 </div>
               </div>
             </div>
@@ -298,7 +297,7 @@ const getItemImage = (item: any) => {
 
 const getItemTotal = (item: any) => {
   const price = item?.product?.basePrice || item?.product?.price || 0;
-  return price * item.quantity;
+  return Math.round(price * item.quantity * rateMultiplier.value * 100) / 100;
 };
 
 onMounted(async () => {

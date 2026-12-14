@@ -164,14 +164,15 @@
           </button>
         </form>
 
-        <!-- Divider -->
+        <!--
+        Divider
         <div class="mt-5 flex items-center justify-between">
           <span class="w-1/4 border-b border-cream-200"></span>
           <span class="text-[11px] text-brand-400 uppercase font-bold tracking-widest px-2">or sign up with</span>
           <span class="w-1/4 border-b border-cream-200"></span>
         </div>
 
-        <!-- Google Auth Button -->
+        Google Auth Button
         <div class="mt-4">
           <button 
             @click="handleSocialLogin('google')" 
@@ -188,6 +189,7 @@
             <span class="font-semibold text-xs text-brand-700">Continue with Google</span>
           </button>
         </div>
+        -->
 
         <!-- Footer Link -->
         <div class="mt-6 text-center text-xs text-brand-500">

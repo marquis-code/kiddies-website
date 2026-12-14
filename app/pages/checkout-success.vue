@@ -71,6 +71,10 @@
           </div>
         </div>
 
+        <div v-if="order && order.paymentMethod === 'kredi' && order.paymentStatus !== 'Paid'" class="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm leading-relaxed text-amber-900">
+          <strong>Kredi transfer account:</strong> the temporary account is only valid for <strong>30 minutes</strong>. If you have not completed the transfer, return to checkout and place the order again to generate a new account. If you just paid, allow a few minutes for confirmation.
+        </div>
+
         <div v-if="verifyError" class="mb-6 text-sm font-bold text-amber-700 bg-coral-50 border border-coral-200 rounded-xl px-4 py-3">
           {{ verifyError }}
         </div>
